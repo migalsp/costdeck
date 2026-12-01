@@ -11,7 +11,7 @@ RUN npm run build
 
 # Go cross-compiles natively: building on $BUILDPLATFORM keeps multi-arch images out of
 # QEMU emulation, which made arm64 builds several times slower.
-FROM --platform=$BUILDPLATFORM golang:1.27.3@sha256:2920bb124f1a2e12a1d39f0cab756ae0068441ee1da7655dec7f5e374944095b AS manager
+FROM --platform=$BUILDPLATFORM golang:1.27.3@sha256:e519d3b0a5b285e5aa53ab9eef02bc6bbb9cb04608389b743a136a9ce75f0d1e AS manager
 ARG TARGETOS
 ARG TARGETARCH
 ARG VERSION=dev
@@ -33,7 +33,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
       -o /out/manager ./cmd
 
 # distroless/static ships no tzdata; cmd/main.go embeds it via time/tzdata.
-FROM gcr.io/distroless/static:nonroot@sha256:18f4cc26c9ffa7f20a359298be7deadac5c607c8e03a02b8119f1a5fc2f82c99
+FROM gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 WORKDIR /
 COPY --from=manager /out/manager /manager
 USER 65532:65532
